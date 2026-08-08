@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT or Computer Science? — The Aptitude Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F3EEE1;
+    --paper-dark: #E8E0CC;
+    --ink: #232323;
+    --ink-soft: #5b5648;
+    --ict: #4C6E91;
+    --ict-deep: #2F4C68;
+    --cs: #C46A32;
+    --cs-deep: #9C4B1E;
+    --line: rgba(35,35,35,0.18);
+    --card: #FBF8F0;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(76,110,145,0.07), transparent 45%),
+      radial-gradient(ellipse at bottom right, rgba(196,106,50,0.07), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .paper-texture{
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(35,35,35,0.025) 28px);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; margin:0;}
+  .eyebrow{
+    font-family:'Inter',sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:700;
+  }
+
+  /* HERO */
+  header.hero{padding:72px 0 40px; position:relative;}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;}
+  .brandmark{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:15px; color:var(--ink-soft);}
+  .brandmark .dot{width:8px;height:8px;border-radius:50%; background:linear-gradient(90deg,var(--ict),var(--cs));}
+  h1.title{
+    font-size:clamp(38px,6vw,64px); line-height:1.02; margin-top:18px; letter-spacing:-0.01em;
+  }
+  h1.title .vs{
+    font-style:italic; font-weight:400; color:var(--ink-soft); font-size:0.55em; display:inline-block; margin:0 6px;
+  }
+  h1.title .a{color:var(--ict-deep);}
+  h1.title .b{color:var(--cs-deep);}
+  .sub{max-width:560px; margin-top:18px; font-size:17px; color:var(--ink-soft); font-family:'Source Serif 4', serif;}
+  .hero-note{
+    margin-top:28px; font-size:13px; color:var(--ink-soft); border-left:2px solid var(--line); padding-left:14px; max-width:520px;
+  }
+
+  section{padding:56px 0; border-top:1px solid var(--line);}
+  .section-head{margin-bottom:32px;}
+  .section-head h2{font-size:clamp(26px,4vw,36px); margin-top:8px;}
+
+  /* COMPASS / QUIZ */
+  .compass-panel{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:36px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 18px 40px -28px rgba(35,25,10,0.35);
+  }
+  .compass-grid{display:grid; grid-template-columns: 1.1fr 1fr; gap:40px; align-items:center;}
+  @media (max-width:760px){.compass-grid{grid-template-columns:1fr;}}
+
+  .gauge-wrap{display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .gauge-labels{display:flex; justify-content:space-between; width:100%; font-family:'Fraunces',serif; font-weight:600; font-size:15px;}
+  .gauge-labels .l{color:var(--ict-deep);}
+  .gauge-labels .r{color:var(--cs-deep);}
+  svg#needle{transition: transform 0.7s cubic-bezier(.34,1.56,.64,1);}
+  .gauge-caption{font-size:14px; color:var(--ink-soft); text-align:center; min-height:38px; font-family:'Source Serif 4',serif;}
+  .gauge-score{font-family:'Fraunces',serif; font-weight:700; font-size:22px; margin-top:2px;}
+
+  .quiz-q{margin-bottom:18px;}
+  .quiz-q p.qtext{font-size:15px; font-weight:600; margin:0 0 10px;}
+  .opt-row{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    text-align:left; padding:11px 14px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    font-family:'Inter',sans-serif; font-size:14px; cursor:pointer; color:var(--ink); transition:all .15s ease;
+  }
+  .opt:hover{border-color:var(--ink-soft);}
+  .opt.selected.ict{border-color:var(--ict); background:rgba(76,110,145,0.12); color:var(--ict-deep); font-weight:600;}
+  .opt.selected.cs{border-color:var(--cs); background:rgba(196,106,50,0.12); color:var(--cs-deep); font-weight:600;}
+  .reset-btn{
+    margin-top:6px; background:none; border:1px solid var(--line); border-radius:999px; padding:8px 16px;
+    font-family:'Inter',sans-serif; font-size:12.5px; color:var(--ink-soft); cursor:pointer;
+  }
+  .reset-btn:hover{border-color:var(--ink);}
+
+  /* COMPARISON TABLE */
+  .compare-table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  .compare-table th{
+    font-family:'Fraunces',serif; font-weight:600; font-size:19px; text-align:left; padding:14px 16px; border-bottom:2px solid var(--ink);
+  }
+  .compare-table th.ict-col{color:var(--ict-deep);}
+  .compare-table th.cs-col{color:var(--cs-deep);}
+  .compare-table td{padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .compare-table tr td:first-child{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); width:130px;
+  }
+  .compare-table tr:hover td{background:rgba(35,35,35,0.02);}
+
+  /* RADAR */
+  .radar-section .section-head{margin-bottom:8px;}
+  .radar-wrap{display:flex; gap:36px; align-items:center; flex-wrap:wrap; justify-content:center;}
+  .legend{display:flex; gap:22px; margin-bottom:18px; font-size:13.5px; justify-content:center;}
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .swatch{width:11px;height:11px;border-radius:3px;}
+  .swatch.ict{background:var(--ict);}
+  .swatch.cs{background:var(--cs);}
+
+  /* CARDS */
+  .card-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:700px){.card-grid{grid-template-columns:1fr;}}
+  .flip-card{perspective:1200px; height:190px;}
+  .flip-inner{position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d; cursor:pointer;}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute; inset:0; border-radius:14px; padding:20px; backface-visibility:hidden;
+    border:1px solid var(--line); display:flex; flex-direction:column; justify-content:center;
+  }
+  .flip-front{background:var(--card);}
+  .flip-front .k{font-family:'Fraunces',serif; font-size:19px; font-weight:600;}
+  .flip-front .tap{font-size:12px; color:var(--ink-soft); margin-top:10px;}
+  .flip-back{background:var(--ink); color:var(--paper); transform:rotateY(180deg); font-size:13.5px;}
+  .flip-back b{color:#fff;}
+  .flip-back .row{margin-bottom:9px;}
+  .flip-back .tag{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; opacity:.65;}
+
+  /* GRADE CHART */
+  .chart-box{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px;}
+  .bars{display:flex; align-items:flex-end; gap:14px; height:180px; margin-top:26px; border-bottom:1px solid var(--line); padding-bottom:2px;}
+  .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .bar{width:60%; border-radius:5px 5px 0 0; background:linear-gradient(180deg,var(--ict),var(--ict-deep)); position:relative; transition:height 1s ease;}
+  .bar-col .pct{font-size:11px; margin-bottom:4px; font-weight:700; color:var(--ink-soft);}
+  .bar-col .lab{font-family:'Fraunces',serif; font-weight:600; font-size:13px; margin-top:6px;}
+  .chart-note{font-size:12.5px; color:var(--ink-soft); margin-top:14px;}
+
+  footer{padding:50px 0 80px; text-align:center;}
+  footer p{font-size:13px; color:var(--ink-soft); font-family:'Source Serif 4',serif;}
+
+  ::selection{background:rgba(196,106,50,0.25);}
+  @media (prefers-reduced-motion: reduce){
+    svg#needle, .bar, .flip-inner{transition:none !important;}
+  }
+
+.opt,.flip-card,.reset-btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+
+/* iOS touch compatibility */
+html,body,button,.opt,.reset-btn,.flip-card,.flip-inner{
+  -webkit-tap-highlight-color:transparent;
+}
+button,.opt,.reset-btn,.flip-card,.flip-inner{
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.flip-inner{
+  -webkit-transform-style:preserve-3d;
+  transform-style:preserve-3d;
+}
+.flip-face{
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+
+</style>
+
+<meta name="theme-color" content="#F3EEE1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aptitude Compass">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+<body class="paper-texture">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brandmark"><span class="dot"></span> The Aptitude Compass — a study companion</div>
+    </div>
+    <h1 class="title"><span class="a">IGCSE&nbsp;ICT</span><span class="vs">or</span><span class="b">Computer&nbsp;Science</span></h1>
+    <p class="sub">Two IGCSE subjects, two very different daily habits of mind. One is about mastering the software the world already runs on. The other is about building the logic underneath it. Answer a few honest questions below and watch where you actually lean.</p>
+    <p class="hero-note">Grounded in the current Cambridge IGCSE ICT (0417) and Computer Science (0478) syllabuses — not a transcript of any particular video.</p>
+  </div>
+</header>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">01 — Find your lean</div>
+      <h2>Take the compass</h2>
+    </div>
+    <div class="compass-panel">
+      <div class="compass-grid">
+        <div>
+          <div class="quiz-q" data-q="0">
+            <p class="qtext">1. A messy pile of sales data lands on your desk. What's your instinct?</p>
+            <div class="opt-row">
+              <button class="opt" data-side="ict">Open a spreadsheet and build a clean, formatted report</button>
+              <button class="opt" data-side="cs">Write a short script to sort and total it automatically</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="1">
+            <p class="qtext">2. Which sentence sounds more like you?</p>
+            <div class="opt-row">
+              <button class="opt" data-side="ict">"I like making things look right and work smoothly for people."</button>
+              <button class="opt" data-side="cs">"I like knowing exactly why something works, down to the logic."</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="2">
+            <p class="qtext">3. Maths and logic puzzles (algebra, binary, boolean logic)…</p>
+            <div class="opt-row">
+              <button class="opt" data-side="cs">Genuinely enjoyable — bring them on</button>
+              <button class="opt" data-side="ict">Tolerable, but not where I want to spend my energy</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="3">
+            <p class="qtext">4. Your code / file won't run properly. What now?</p>
+            <div class="opt-row">
+              <button class="opt" data-side="ict">I'd rather avoid this — give me a tool that already works</button>
+              <button class="opt" data-side="cs">I'll trace it line by line until I find the bug — kind of fun, actually</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="4">
+            <p class="qtext">5. Which future sounds more appealing?</p>
+            <div class="opt-row">
+              <button class="opt" data-side="ict">Running digital systems for a business, school, or hospital</button>
+              <button class="opt" data-side="cs">Building the software or app itself</button>
+            </div>
+          </div>
+          <button class="reset-btn" id="resetBtn">Reset answers</button>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 240 150" width="100%" style="max-width:280px;">
+            <defs>
+              <linearGradient id="arcgrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4C6E91"/>
+                <stop offset="100%" stop-color="#C46A32"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 130 A 100 100 0 0 1 220 130" fill="none" stroke="url(#arcgrad)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+            <g id="needle" style="transform-origin: 120px 130px; transform: rotate(0deg);">
+              <line x1="120" y1="130" x2="120" y2="42" stroke="#232323" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="120" cy="130" r="8" fill="#232323"/>
+            </g>
+          </svg>
+          <div class="gauge-labels" style="max-width:280px;width:100%;">
+            <span class="l">ICT</span><span class="r">Comp Sci</span>
+          </div>
+          <div class="gauge-score" id="gaugeScore">Answer to begin</div>
+          <div class="gauge-caption" id="gaugeCaption">Your compass needle moves as you answer — it's not a verdict, just a nudge toward what to read next.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">02 — Side by side</div>
+      <h2>What each subject actually asks of you</h2>
+    </div>
+    <div style="overflow-x:auto;">
+    <table class="compare-table">
+      <tr><th></th><th class="ict-col">IGCSE ICT (0417)</th><th class="cs-col">Computer Science (0478)</th></tr>
+      <tr>
+        <td>Core skill</td>
+        <td>Using professional software fluently — word processing, spreadsheets, databases, presentations, web authoring</td>
+        <td>Designing and writing programs — algorithms, pseudocode, and a high-level language such as Python</td>
+      </tr>
+      <tr>
+        <td>Mindset</td>
+        <td>"Make the tool produce the right output, formatted exactly to spec"</td>
+        <td>"Work out the logic, then prove it holds for every case"</td>
+      </tr>
+      <tr>
+        <td>Papers</td>
+        <td>Paper 1 theory (hardware, software, networks, safety, impact) + Papers 2–3 hands-on practical tasks in real software</td>
+        <td>Paper 1 theory (systems, data representation, networks, logic) + Paper 2 problem-solving and programming</td>
+      </tr>
+      <tr>
+        <td>Maths load</td>
+        <td>Light — mostly logical formatting and formulas</td>
+        <td>Noticeable — binary, hex, boolean logic, algorithmic thinking</td>
+      </tr>
+      <tr>
+        <td>Feels like…</td>
+        <td>A power-user course: the same instincts as being excellent at Excel, Access, or a CMS</td>
+        <td>An engineering course: the same instincts as taking apart a machine to see how it runs</td>
+      </tr>
+      <tr>
+        <td>Leads toward</td>
+        <td>Business admin, digital marketing, IT support, data entry &amp; analysis, systems administration</td>
+        <td>Software engineering, app development, data science, cybersecurity, further Computer Science study</td>
+      </tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="radar-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">03 — Skill emphasis</div>
+      <h2>Where each subject leans hardest</h2>
+    </div>
+    <div class="legend">
+      <span><i class="swatch ict"></i>IGCSE ICT</span>
+      <span><i class="swatch cs"></i>Computer Science</span>
+    </div>
+    <div class="radar-wrap">
+      <svg viewBox="0 0 340 320" width="100%" style="max-width:420px;">
+        <!-- grid hexagons -->
+        <g stroke="rgba(35,35,35,0.18)" fill="none">
+          <polygon points="170,30 280,90 280,210 170,270 60,210 60,90"/>
+          <polygon points="170,70 245,112 245,196 170,238 95,196 95,112"/>
+          <polygon points="170,110 210,133 210,175 170,198 130,175 130,133"/>
+        </g>
+        <!-- axis labels -->
+        <g font-family="Inter, sans-serif" font-size="12.5" fill="#5b5648" font-weight="600">
+          <text x="170" y="20" text-anchor="middle">Software Fluency</text>
+          <text x="292" y="90" text-anchor="start">Business Application</text>
+          <text x="292" y="216" text-anchor="start">Data and Systems</text>
+          <text x="170" y="288" text-anchor="middle">Real-world Breadth</text>
+          <text x="48" y="216" text-anchor="end">Algorithmic Logic</text>
+          <text x="48" y="90" text-anchor="end">Mathematics</text>
+        </g>
+        <!-- ICT polygon -->
+        <polygon points="170,45 253,101 240,205 170,255 100,190 95,110" fill="rgba(76,110,145,0.35)" stroke="#4C6E91" stroke-width="2.5"/>
+        <!-- CS polygon -->
+        <polygon points="170,95 232,120 250,198 170,248 108,180 118,105" fill="rgba(196,106,50,0.3)" stroke="#C46A32" stroke-width="2.5"/>
+      </svg>
+      <div style="max-width:280px; font-family:'Source Serif 4',serif; font-size:14.5px; color:var(--ink-soft);">
+        <p style="margin-top:0;"><b style="color:var(--ict-deep); font-family:'Fraunces',serif;">ICT</b> spreads wide — strong across office software, business context, and everyday digital breadth.</p>
+        <p><b style="color:var(--cs-deep); font-family:'Fraunces',serif;">Computer Science</b> spikes hard on logic, maths, and systems — narrower, but deeper in the direction of programming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">04 — Flip for the honest version</div>
+      <h2>Four things students don't expect</h2>
+    </div>
+    <div class="card-grid">
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="k">The coursework surprise</div><div class="tap">Tap to flip</div></div>
+        <div class="flip-face flip-back"><div class="tag">ICT</div><div class="row">Practical papers are <b>task-based</b>: exact fonts, exact formulas, exact file names all carry marks. Precision beats creativity here.</div></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="k">The debugging wall</div><div class="tap">Tap to flip</div></div>
+        <div class="flip-face flip-back"><div class="tag">Computer Science</div><div class="row">Most students hit a point where code just <b>won't run</b> and the theory doesn't say why. Tracing your own logic becomes the actual skill being tested.</div></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="k">Can you take both?</div><div class="tap">Tap to flip</div></div>
+        <div class="flip-face flip-back"><div class="row">Yes — Cambridge places <b>no restriction</b> on sitting both 0417 and 0478 in the same exam series if your school offers them.</div></div>
+      </div></div>
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-face flip-front"><div class="k">Which grades higher?</div><div class="tap">Tap to flip</div></div>
+        <div class="flip-face flip-back"><div class="row">Neither is inherently "easier" — outcomes track <b>aptitude fit</b> more than subject difficulty. Pick the one that matches how you naturally think, not the one that sounds safer.</div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">05 — For context</div>
+      <h2>A typical UK computing grade spread</h2>
+    </div>
+    <div class="chart-box">
+      <div class="bars" id="barsChart">
+        <!-- filled by JS -->
+      </div>
+      <p class="chart-note">Illustrative grade distribution for a computing subject, A*–G. Actual boundaries vary by exam series and syllabus — always check the current grade threshold tables for your session.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     PHASE 2 — CAREER EXPLORER
+     Additive only: Phase 1 interactions remain unchanged.
+     ========================= -->
+<section id="career-explorer" class="phase2-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">06 — Career explorer</div>
+      <h2>Where could each path take you?</h2>
+    </div>
+
+    <div class="career-tabs" role="tablist" aria-label="Career pathway">
+      <button class="career-tab active" type="button" data-career="ict"
+              role="tab" aria-selected="true">IGCSE ICT pathways</button>
+      <button class="career-tab" type="button" data-career="cs"
+              role="tab" aria-selected="false">Computer Science pathways</button>
+    </div>
+
+    <div class="career-panel" id="careerPanel">
+      <div class="career-intro" id="careerIntro"></div>
+      <div class="career-grid" id="careerGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="career-activity" class="phase2-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">07 — Try the fit</div>
+      <h2>Match the skill to the pathway</h2>
+      <p class="sub" style="margin-top:10px;">Choose a skill and match it to the pathway where it best fits. On iPhone and iPad, tap a skill, then tap a pathway.</p>
+    </div>
+
+    <div class="match-board">
+      <div class="skills-zone">
+        <div class="match-title">Skills</div>
+        <div id="skillPool" class="skill-pool"></div>
+      </div>
+
+      <div class="path-zone">
+        <div class="path-card ict-path" data-path="ict" tabindex="0">
+          <div class="path-icon">ICT</div>
+          <h3>Applied Digital Skills</h3>
+          <p>Practical software, business systems, data handling and digital communication.</p>
+          <div class="drop-hint">Drop or tap a matching skill here</div>
+          <div class="matched-list" data-list="ict"></div>
+        </div>
+
+        <div class="path-card cs-path" data-path="cs" tabindex="0">
+          <div class="path-icon">CS</div>
+          <h3>Computational Thinking</h3>
+          <p>Algorithms, programming, logic, systems and building software.</p>
+          <div class="drop-hint">Drop or tap a matching skill here</div>
+          <div class="matched-list" data-list="cs"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-feedback" id="activityFeedback" aria-live="polite">
+      Choose a skill to begin.
+    </div>
+    <button class="reset-btn" id="activityReset" type="button">Reset activity</button>
+  </div>
+</section>
+
+<style>
+  /* Phase 2 additions only */
+  .phase2-section{border-top:1px solid var(--line);}
+  .career-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .career-tab{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:10px 16px;font:600 13px Inter,sans-serif;
+    cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  }
+  .career-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .career-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -28px rgba(35,25,10,.35);
+  }
+  .career-intro{font-family:'Source Serif 4',serif;color:var(--ink-soft);font-size:15px;margin-bottom:22px;}
+  .career-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media(max-width:700px){.career-grid{grid-template-columns:1fr;}}
+  .career-card{
+    border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;
+    min-height:150px;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .career-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -20px rgba(35,35,35,.5);}
+  .career-card h3{font-size:19px;margin-bottom:7px;}
+  .career-card p{font-size:13.5px;color:var(--ink-soft);margin:0 0 12px;}
+  .career-card .skill-line{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  .match-board{
+    display:grid;grid-template-columns:.8fr 1.6fr;gap:18px;align-items:start;
+  }
+  @media(max-width:760px){.match-board{grid-template-columns:1fr;}}
+  .skills-zone,.path-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+  }
+  .match-title{font:600 19px Fraunces,serif;margin-bottom:12px;}
+  .skill-pool{display:flex;flex-direction:column;gap:9px;}
+  .skill-chip{
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+    font:600 13px Inter,sans-serif;cursor:grab;touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  }
+  .skill-chip:active{cursor:grabbing;}
+  .skill-chip.selected{outline:2px solid var(--ink);outline-offset:2px;}
+  .skill-chip.used{opacity:.42;cursor:default;}
+  .path-zone{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:650px){.path-zone{grid-template-columns:1fr;}}
+  .path-card{min-height:230px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+  .path-card.ict-path{border-top:4px solid var(--ict);}
+  .path-card.cs-path{border-top:4px solid var(--cs);}
+  .path-card.drop-ready{box-shadow:0 0 0 3px rgba(35,35,35,.12);transform:translateY(-2px);}
+  .path-icon{
+    display:inline-flex;border-radius:999px;padding:4px 9px;font:800 10px Inter,sans-serif;
+    letter-spacing:.08em;margin-bottom:8px;background:var(--paper-dark);
+  }
+  .path-card h3{font-size:21px;margin-bottom:6px;}
+  .path-card p{font-size:13px;color:var(--ink-soft);margin:0 0 12px;}
+  .drop-hint{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);opacity:.72;}
+  .matched-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;}
+  .matched-item{font-size:11px;border-radius:999px;padding:5px 8px;background:var(--paper-dark);}
+  .activity-feedback{
+    margin-top:16px;min-height:24px;font:600 14px Inter,sans-serif;color:var(--ink-soft);
+  }
+  .activity-feedback.good{color:var(--ict-deep);}
+  .activity-feedback.try{color:var(--cs-deep);}
+  @media (prefers-reduced-motion:reduce){
+    .career-card,.path-card{transition:none;}
+  }
+</style>
+
+<script>
+(function(){
+  "use strict";
+
+  var careerData = {
+    ict: {
+      intro: "ICT suits students who enjoy applying digital tools to real-world tasks, organizing information and helping people use technology effectively.",
+      cards: [
+        ["Business & Digital Administration","Using productivity software, documents, spreadsheets and digital systems in organizations.","software fluency • organization"],
+        ["Data & Business Support","Working with spreadsheets, databases, reports and information for practical decisions.","data handling • accuracy"],
+        ["Digital Marketing & Content","Creating, organizing and presenting digital information for an audience.","communication • presentation"],
+        ["IT & Systems Support","Helping users and organizations operate everyday digital systems reliably.","troubleshooting • user support"]
+      ]
+    },
+    cs: {
+      intro: "Computer Science suits students who enjoy understanding how systems work, solving logical problems and building solutions through algorithms and code.",
+      cards: [
+        ["Software Development","Designing, coding, testing and improving programs and applications.","programming • algorithms"],
+        ["App & Web Development","Turning ideas into interactive digital products through code and structured problem solving.","coding • problem solving"],
+        ["Data Science & Automation","Using computational methods to process data and automate tasks.","logic • data • automation"],
+        ["Cybersecurity & Systems","Understanding systems, networks, threats and the logic behind secure computing.","systems • logic • analysis"]
+      ]
+    }
+  };
+
+  var careerPanel = document.getElementById("careerPanel");
+  var careerIntro = document.getElementById("careerIntro");
+  var careerGrid = document.getElementById("careerGrid");
+  var tabs = document.querySelectorAll(".career-tab");
+
+  function renderCareer(side){
+    var d = careerData[side];
+    careerIntro.textContent = d.intro;
+    careerGrid.innerHTML = "";
+    d.cards.forEach(function(card){
+      var el = document.createElement("article");
+      el.className = "career-card";
+      el.innerHTML =
+        "<h3>"+card[0]+"</h3>" +
+        "<p>"+card[1]+"</p>" +
+        "<div class='skill-line'>"+card[2]+"</div>";
+      careerGrid.appendChild(el);
+    });
+    for(var i=0;i<tabs.length;i++){
+      var active=tabs[i].getAttribute("data-career")===side;
+      tabs[i].classList.toggle("active",active);
+      tabs[i].setAttribute("aria-selected",active?"true":"false");
+    }
+  }
+
+  document.addEventListener("click",function(e){
+    var tab=e.target.closest ? e.target.closest(".career-tab") : null;
+    if(tab){
+      e.preventDefault();
+      renderCareer(tab.getAttribute("data-career"));
+    }
+  });
+
+  renderCareer("ict");
+
+  /* Touch/mouse-friendly skill matching.
+     Tap a skill, then tap a pathway on touch devices; native drag/drop is
+     additionally supported on desktop. */
+  var skills = [
+    {id:"software",label:"Software fluency",side:"ict"},
+    {id:"data",label:"Data organization",side:"ict"},
+    {id:"presentation",label:"Digital presentation",side:"ict"},
+    {id:"user-support",label:"User support",side:"ict"},
+    {id:"algorithms",label:"Algorithms",side:"cs"},
+    {id:"programming",label:"Programming",side:"cs"},
+    {id:"logic",label:"Logical problem solving",side:"cs"},
+    {id:"systems",label:"Systems thinking",side:"cs"}
+  ];
+
+  var pool=document.getElementById("skillPool");
+  var feedback=document.getElementById("activityFeedback");
+  var pathCards=document.querySelectorAll(".path-card");
+  var reset=document.getElementById("activityReset");
+  var selected=null;
+
+  function renderSkills(){
+    pool.innerHTML="";
+    skills.forEach(function(s){
+      var el=document.createElement("button");
+      el.type="button";
+      el.className="skill-chip";
+      el.textContent=s.label;
+      el.setAttribute("data-skill",s.id);
+      el.setAttribute("draggable","true");
+      pool.appendChild(el);
+    });
+  }
+
+  function findSkill(id){
+    for(var i=0;i<skills.length;i++) if(skills[i].id===id) return skills[i];
+    return null;
+  }
+
+  function placeSkill(skillId,path){
+    var skill=findSkill(skillId);
+    if(!skill || !path) return;
+
+    var chip=pool.querySelector('[data-skill="'+skillId+'"]');
+    if(chip && chip.classList.contains("used")) return;
+
+    /* A skill has a defined best-fit pathway. A wrong match must
+       remain available so the learner can try again. */
+    var chosenPath=path.getAttribute("data-path");
+
+    if(skill.side===chosenPath){
+      var list=path.querySelector(".matched-list");
+      var item=document.createElement("span");
+      item.className="matched-item";
+      item.textContent=skill.label;
+      list.appendChild(item);
+
+      if(chip){
+        chip.classList.remove("selected");
+        chip.classList.add("used");
+        chip.disabled=true;
+      }
+
+      selected=null;
+      feedback.textContent = "Correct — " + skill.label + " belongs with " +
+        (chosenPath==="ict" ? "ICT." : "Computer Science.");
+      feedback.className="activity-feedback good";
+    }else{
+      if(chip) chip.classList.add("selected");
+      feedback.textContent = "Not quite — " + skill.label + " is better matched with " +
+        (skill.side==="ict" ? "ICT." : "Computer Science.") +
+        " Try again.";
+      feedback.className="activity-feedback try";
+    }
+  }
+
+  pool.addEventListener("click",function(e){
+    var chip=e.target.closest ? e.target.closest(".skill-chip") : null;
+    if(!chip || chip.disabled) return;
+    var id=chip.getAttribute("data-skill");
+    selected=(selected===id)?null:id;
+    var all=pool.querySelectorAll(".skill-chip");
+    for(var i=0;i<all.length;i++) all[i].classList.remove("selected");
+    if(selected) chip.classList.add("selected");
+    feedback.textContent=selected ? "Now tap the pathway you think matches it." : "Choose a skill to begin.";
+    feedback.className="activity-feedback";
+  });
+
+  for(var p=0;p<pathCards.length;p++){
+    (function(path){
+      path.addEventListener("click",function(e){
+        if(e.target.closest && e.target.closest(".skill-chip")) return;
+        if(selected){
+          placeSkill(selected,path);
+        }else{
+          feedback.textContent="Choose a skill first, then tap this pathway.";
+          feedback.className="activity-feedback";
+        }
+      });
+
+      path.addEventListener("dragover",function(e){
+        e.preventDefault();
+        path.classList.add("drop-ready");
+      });
+      path.addEventListener("dragleave",function(){
+        path.classList.remove("drop-ready");
+      });
+      path.addEventListener("drop",function(e){
+        e.preventDefault();
+        path.classList.remove("drop-ready");
+        var id=e.dataTransfer.getData("text/plain");
+        placeSkill(id,path);
+      });
+    })(pathCards[p]);
+  }
+
+  pool.addEventListener("dragstart",function(e){
+    var chip=e.target.closest ? e.target.closest(".skill-chip") : null;
+    if(!chip || chip.disabled) return;
+    e.dataTransfer.setData("text/plain",chip.getAttribute("data-skill"));
+  });
+
+  reset.addEventListener("click",function(){
+    renderSkills();
+    var lists=document.querySelectorAll(".matched-list");
+    for(var i=0;i<lists.length;i++) lists[i].innerHTML="";
+    selected=null;
+    feedback.textContent="Choose a skill to begin.";
+    feedback.className="activity-feedback";
+  });
+
+  renderSkills();
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>Made as an interactive companion — not a substitute for your school's official syllabus documents. Bring your compass reading to a conversation with your teacher, not a final decision.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var answers={}, opts=document.querySelectorAll(".opt");
+var gaugeScore=document.getElementById("gaugeScore");
+var gaugeCaption=document.getElementById("gaugeCaption");
+var needle=document.getElementById("needle");
+var captions={
+strongIct:"Strong lean toward ICT — you think like a power user.",
+leanIct:"Leaning ICT — comfortable in the applied, practical world.",
+even:"Right in the middle — read the comparison table closely.",
+leanCs:"Leaning Computer Science — logic-first instincts showing.",
+strongCs:"Strong lean toward Computer Science — you think like a builder."
+};
+
+function update(){
+ var keys=Object.keys(answers);
+ if(!keys.length){
+  gaugeScore.textContent="Answer to begin";
+  gaugeCaption.textContent="Your compass needle moves as you answer — it's not a verdict, just a nudge toward what to read next.";
+  needle.style.transform="rotate(0deg)";
+  needle.style.webkitTransform="rotate(0deg)";
+  return;
+ }
+ var cs=0;
+ keys.forEach(function(k){if(answers[k]==="cs")cs++;});
+ var total=keys.length, ratio=cs/total, angle=(ratio-.5)*150;
+ var rot="rotate("+angle+"deg)";
+ needle.style.transform=rot;
+ needle.style.webkitTransform=rot;
+ var ictPct=Math.round((1-ratio)*100), csPct=100-ictPct;
+ gaugeScore.textContent="ICT "+ictPct+"% · CS "+csPct+"%";
+ var cap=ratio<=.15?captions.strongIct:
+         ratio<=.4?captions.leanIct:
+         ratio<.6?captions.even:
+         ratio<.85?captions.leanCs:captions.strongCs;
+ if(total<5)cap+=" ("+total+"/5 answered)";
+ gaugeCaption.textContent=cap;
+}
+function option(btn){
+ var q=btn.closest(".quiz-q");
+ if(!q)return;
+ answers[q.getAttribute("data-q")]=btn.getAttribute("data-side");
+ var bs=q.querySelectorAll(".opt");
+ for(var i=0;i<bs.length;i++)bs[i].classList.remove("selected","ict","cs");
+ btn.classList.add("selected",btn.getAttribute("data-side"));
+ update();
+}
+function reset(){
+ answers={};
+ for(var i=0;i<opts.length;i++)opts[i].classList.remove("selected","ict","cs");
+ update();
+}
+function flip(card){card.classList.toggle("flipped");}
+
+document.addEventListener("click",function(e){
+ var t=e.target, o=t.closest?t.closest(".opt"):null;
+ if(o){e.preventDefault();option(o);return;}
+ var r=t.closest?t.closest("#resetBtn"):null;
+ if(r){e.preventDefault();reset();return;}
+ var c=t.closest?t.closest(".flip-card"):null;
+ if(c){e.preventDefault();flip(c);}
+},false);
+
+document.addEventListener("touchend",function(e){
+ var t=e.target, el=t.closest?t.closest(".opt, #resetBtn, .flip-card"):null;
+ if(!el)return;
+ e.preventDefault();
+ if(el.classList.contains("opt"))option(el);
+ else if(el.id==="resetBtn")reset();
+ else flip(el);
+},{passive:false});
+
+var data=[{lab:"A*",pct:27},{lab:"A",pct:24},{lab:"B",pct:17},{lab:"C",pct:12},
+{lab:"D",pct:8},{lab:"E",pct:5},{lab:"F",pct:3},{lab:"G",pct:1}];
+var bars=document.getElementById("barsChart");
+data.forEach(function(d){
+ var col=document.createElement("div");
+ col.className="bar-col";
+ col.innerHTML='<div class="pct">'+d.pct+'%</div><div class="bar" style="height:0"></div><div class="lab">'+d.lab+"</div>";
+ bars.appendChild(col);
+});
+setTimeout(function(){
+ var bs=document.querySelectorAll(".bar");
+ for(var i=0;i<bs.length;i++)bs[i].style.height=(data[i].pct*3.2)+"px";
+},150);
+update();
+
+if("serviceWorker" in navigator &&
+   (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./service-worker.js").catch(function(){});
+ });
+}
+})();
+</script>
+
+</body>
+</html>
