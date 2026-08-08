@@ -1,0 +1,10 @@
+{
+  "name":"The Aptitude Compass — ICT or Computer Science",
+  "short_name":"Aptitude Compass",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#F3EEE1",
+  "theme_color":"#F3EEE1",
+  "description":"Interactive IGCSE ICT vs Computer Science study companion."
+}
